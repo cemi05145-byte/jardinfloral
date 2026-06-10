@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jardín Floral — Arreglos florales únicos para cada momento especial. Ramos, centros de mesa y creaciones personalizadas.">
+  <title>Jardín Floral — Arreglos Florales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+/* ===== JARDÍN FLORAL — Estilos Principales ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --morado:       #7C3F8E;
+  --morado-claro: #C9A8D4;
+  --morado-palido:#F3EAF7;
+  --rosado:       #D4507A;
+  --rosado-claro: #F0A8BE;
+  --rosado-palido:#FDE8F0;
+  --durazno:      #E8835A;
+  --durazno-claro:#F5BFA5;
+  --durazno-palido:#FDF0EA;
+  --blanco:       #FFFDF9;
+  --gris-texto:   #4A3F3F;
+  --gris-suave:   #F7F3F0;
+  --sombra:       rgba(124,63,142,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: var(--gris-texto);
+  background: var(--blanco);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--morado);
+  line-height: 1.3;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+  background: rgba(255,253,249,0.97);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--morado-claro);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  box-shadow: 0 2px 12px var(--sombra);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo .logo-icon {
+  font-size: 28px;
+}
+
+.navbar-logo span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--morado);
+  letter-spacing: 0.5px;
+}
+
+.navbar-logo em {
+  font-style: italic;
+  color: var(--rosado);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+}
+
+.nav-links > li {
+  position: relative;
+}
+
+.nav-links > li > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--morado);
+  transition: all 0.3s;
+}
+
+.nav-links > li > a:hover,
+.nav-links > li > a.active {
+  background: var(--morado-palido);
+  color: var(--morado);
+}
+
+.nav-links > li > a .arrow {
+  font-size: 0.65rem;
+  transition: transform 0.3s;
+}
+
+.nav-links > li:hover > a .arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--blanco);
+  border: 1px solid var(--morado-claro);
+  border-radius: 12px;
+  min-width: 190px;
+  box-shadow: 0 8px 28px var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+.nav-links > li:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  top: calc(100% + 4px);
+}
+
+.dropdown a {
+  display: block;
+  padding: 11px 20px;
+  font-size: 0.88rem;
+  color: var(--gris-texto);
+  transition: background 0.2s;
+  border-bottom: 1px solid var(--gris-suave);
+}
+
+.dropdown a:last-child { border-bottom: none; }
+
+.dropdown a:hover {
+  background: var(--morado-palido);
+  color: var(--morado);
+  padding-left: 26px;
+}
+
+/* Mobile toggle */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background: var(--morado);
+  border-radius: 2px;
+  transition: all 0.3s;
+  display: block;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+  position: relative;
+  height: 92vh;
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-slide.active { opacity: 1; }
+
+.hero-slide:nth-child(1) {
+  background-image: url('images/portada1.jpg');
+}
+.hero-slide:nth-child(2) {
+  background-image: url('images/portada2.jpg');
+}
+.hero-slide:nth-child(3) {
+  background-image: url('images/portada3.jpg');
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(124,63,142,0.55) 0%, rgba(212,80,122,0.4) 50%, rgba(232,131,90,0.35) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 0 2rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.5);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--durazno-claro);
+}
+
+.hero p {
+  color: rgba(255,255,255,0.92);
+  font-size: 1.15rem;
+  font-weight: 300;
+  margin-bottom: 2.2rem;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--rosado);
+  color: #fff;
+  padding: 14px 36px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(212,80,122,0.4);
+}
+
+.btn-primary:hover {
+  background: var(--morado);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(124,63,142,0.45);
+}
+
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--morado);
+  padding: 13px 32px;
+  border-radius: 30px;
+  border: 2px solid var(--morado-claro);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  margin-left: 12px;
+}
+
+.btn-secondary:hover {
+  background: var(--morado-palido);
+  border-color: var(--morado);
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.hero-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.hero-dots span.active {
+  background: #fff;
+  width: 26px;
+  border-radius: 5px;
+}
+
+/* ===== SECTION BASE ===== */
+
+section { padding: 80px 2rem; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rosado);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 0.8rem;
+}
+
+.section-header p {
+  color: #7A6F6F;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--morado-claro), var(--rosado-claro), var(--durazno-claro));
+  border-radius: 2px;
+  margin: 1rem auto 0;
+}
+
+/* ===== NOVEDADES ===== */
+
+#novedades { background: var(--blanco); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 32px var(--sombra);
+}
+
+.card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 0.7rem;
+}
+
+.tag-morado { background: var(--morado-palido); color: var(--morado); }
+.tag-rosado  { background: var(--rosado-palido); color: var(--rosado); }
+.tag-durazno { background: var(--durazno-palido); color: var(--durazno); }
+
+.card-body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--morado);
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  color: #7A6F6F;
+  margin-bottom: 1rem;
+}
+
+.card-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: var(--rosado);
+  font-weight: 600;
+}
+
+/* ===== PROMOCIONES ===== */
+
+#promociones {
+  background: var(--gris-suave);
+}
+
+.promo-banner {
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--morado) 0%, var(--rosado) 60%, var(--durazno) 100%);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(124,63,142,0.3);
+}
+
+.promo-text h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.promo-text p { font-weight: 300; font-size: 1.05rem; opacity: 0.92; }
+
+.promo-badge {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+}
+
+.promo-badge strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.promo-badge span { font-size: 0.8rem; letter-spacing: 1px; }
+
+.btn-blanco {
+  display: inline-block;
+  background: #fff;
+  color: var(--morado);
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  margin-top: 1.2rem;
+  flex-shrink: 0;
+}
+
+.btn-blanco:hover {
+  background: var(--morado-palido);
+  transform: translateY(-2px);
+}
+
+/* ===== CATÁLOGO ===== */
+
+#ramos, #centros { background: var(--blanco); }
+#centros { background: var(--gris-suave); }
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.producto-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 28px var(--sombra);
+}
+
+.producto-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.producto-info {
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.producto-info h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.producto-info p {
+  font-size: 0.86rem;
+  color: #7A6F6F;
+  margin-bottom: 0.8rem;
+}
+
+.producto-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.precio {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--rosado);
+  font-weight: 600;
+}
+
+.btn-pedido {
+  background: var(--morado-palido);
+  color: var(--morado);
+  border: none;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-pedido:hover {
+  background: var(--morado);
+  color: #fff;
+}
+
+.badge-nuevo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--rosado);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+/* ===== CONTACTO ===== */
+
+#ubicanos {
+  background: var(--blanco);
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.contacto-info h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 1.3rem;
+}
+
+.info-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-item strong {
+  display: block;
+  color: var(--morado);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.info-item p { color: #7A6F6F; font-size: 0.95rem; }
+
+.map-placeholder {
+  background: var(--morado-palido);
+  border-radius: 14px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--morado);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  border: 2px dashed var(--morado-claro);
+}
+
+.map-placeholder span { font-size: 2.5rem; }
+
+.contacto-form {
+  background: var(--gris-suave);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.contacto-form h3 {
+  font-size: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--morado);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid var(--morado-claro);
+  border-radius: 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: var(--gris-texto);
+  background: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--morado);
+  box-shadow: 0 0 0 3px rgba(124,63,142,0.12);
+}
+
+.form-group textarea { height: 110px; resize: vertical; }
+
+.btn-enviar {
+  width: 100%;
+  padding: 13px;
+  background: var(--morado);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.btn-enviar:hover {
+  background: var(--rosado);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(212,80,122,0.35);
+}
+
+/* ===== WHATSAPP ===== */
+
+#whatsapp {
+  background: linear-gradient(135deg, var(--morado-palido) 0%, var(--rosado-palido) 50%, var(--durazno-palido) 100%);
+  text-align: center;
+  padding: 70px 2rem;
+}
+
+#whatsapp h2 { margin-bottom: 0.7rem; font-size: 2rem; }
+#whatsapp p { color: #7A6F6F; margin-bottom: 2rem; }
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #fff;
+  padding: 15px 36px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+}
+
+.whatsapp-icon { font-size: 1.3rem; }
+
+/* ===== FOOTER ===== */
+
+footer {
+  background: var(--morado);
+  color: rgba(255,255,255,0.85);
+  padding: 3.5rem 2rem 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto 2rem;
+}
+
+.footer-brand h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.8;
+  max-width: 280px;
+}
+
+.footer-links h4 {
+  color: var(--durazno-claro);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--rosado-claro); }
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  opacity: 0.65;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ===== SCROLL TO TOP ===== */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 46px;
+  height: 46px;
+  background: var(--rosado);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(212,80,122,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 999;
+}
+.scroll-top.visible { display: flex; }
+.scroll-top:hover { background: var(--morado); transform: translateY(-2px); }
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--blanco);
+    flex-direction: column;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--morado-claro);
+    box-shadow: 0 8px 20px var(--sombra);
+    gap: 0;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links > li > a { border-radius: 8px; padding: 12px 16px; }
+  .dropdown {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background: var(--morado-palido);
+    border-radius: 8px;
+    opacity: 1;
+    visibility: visible;
+    margin: 4px 0 8px 16px;
+    display: none;
+  }
+  .nav-links > li.open .dropdown { display: block; }
+  .hamburger { display: flex; }
+  .contacto-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .promo-banner { justify-content: center; text-align: center; }
+  section { padding: 55px 1.2rem; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <span class="logo-icon">🌸</span>
+      <span>Jardín <em>Floral</em></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+
+      <!-- INICIO -->
+      <li>
+        <a href="#hero">Inicio <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#novedades">🌷 Novedades</a>
+          <a href="#promociones">🎁 Promociones</a>
+        </div>
+      </li>
+
+      <!-- CATÁLOGO -->
+      <li>
+        <a href="#ramos">Catálogo <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#ramos">💐 Ramos</a>
+          <a href="#centros">🌿 Centros de Mesa</a>
+        </div>
+      </li>
+
+      <!-- CONTACTO -->
+      <li>
+        <a href="#ubicanos">Contacto <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#ubicanos">📍 Ubícanos</a>
+          <a href="#whatsapp">💬 WhatsApp</a>
+        </div>
+      </li>
+
+    </ul>
+
+    <button class="hamburger" aria-label="Menú" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-slides">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow">✦ Bienvenida a Jardín Floral ✦</span>
+      <h1>Flores que hablan<br><em>desde el corazón</em></h1>
+      <p>Creamos arreglos florales únicos para cada momento especial de tu vida. Diseñados con amor, entregados con emoción.</p>
+      <a href="#ramos" class="btn-primary">Ver catálogo</a>
+      <a href="#ubicanos" class="btn-secondary">Contactar</a>
+    </div>
+
+    <div class="hero-dots">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ===== NOVEDADES ===== -->
+  <section id="novedades">
+    <div class="section-header">
+      <span class="section-eyebrow">Recién llegado</span>
+      <h2>Novedades de la temporada</h2>
+      <p>Descubre nuestras últimas creaciones florales, frescas y llenas de color.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <img class="card-img"
+          src="images/novedad-rosas.jpg"
+          alt="Ramo de rosas rosadas" loading="lazy">
+        <div class="card-body">
+          <span class="card-tag tag-rosado">Nuevo</span>
+          <h3>Ramo Rosas Eternas</h3>
+          <p>12 rosas premium en tonos rosados, envueltas en papel kraft artesanal con lazo de satén.</p>
+          <span class="card-price">$35.00</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img"
+          src="images/novedad-violeta.jpg"
+          alt="Arreglo floral morado" loading="lazy">
+        <div class="card-body">
+          <span class="card-tag tag-morado">Temporada</span>
+          <h3>Jardín Violeta</h3>
+          <p>Arreglo con lilas, lavanda y tulipanes morados en elegante caja redonda espejada.</p>
+          <span class="card-price">$48.00</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img"
+          src="images/novedad-durazno.jpg"
+          alt="Arreglo floral durazno" loading="lazy">
+        <div class="card-body">
+          <span class="card-tag tag-durazno">Especial</span>
+          <h3>Amanecer Durazno</h3>
+          <p>Mezcla cálida de crisantemos, gerberas y follaje silvestre en tonos durazno y crema.</p>
+          <span class="card-price">$42.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMOCIONES ===== -->
+  <section id="promociones">
+    <div class="section-header">
+      <span class="section-eyebrow">Ofertas especiales</span>
+      <h2>Promociones del mes</h2>
+      <p>Celebra cada ocasión sin gastar de más. Descuentos pensados para ti.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h2>🌹 Día de las Madres</h2>
+        <p>Este mes, lleva el amor en flores.<br>Descuento especial en todos los ramos.</p>
+        <a href="#ramos" class="btn-blanco">Ver ramos en oferta →</a>
+      </div>
+      <div class="promo-badge">
+        <strong>20%</strong>
+        <span>DESCUENTO</span>
+      </div>
+    </div>
+
+    <br><br>
+
+    <div class="cards-grid">
+      <div class="card">
+        <img class="card-img"
+          src="images/promo-combo.jpg"
+          alt="Combo floral" loading="lazy">
+        <div class="card-body">
+          <span class="card-tag tag-rosado">2×1</span>
+          <h3>Combo Amor Doble</h3>
+          <p>Lleva 2 ramos medianos y paga solo 1. Ideal para sorprender a dos personas especiales.</p>
+          <span class="card-price">$28.00 el combo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img"
+          src="images/promo-nupcial.jpg"
+          alt="Arreglo de bodas" loading="lazy">
+        <div class="card-body">
+          <span class="card-tag tag-morado">Bodas</span>
+          <h3>Paquete Nupcial</h3>
+          <p>Bouquet de novia + 5 centros de mesa + arreglo de entrada. Todo coordinado a tu estilo.</p>
+          <span class="card-price">$195.00</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img"
+          src="images/promo-suscripcion.jpg"
+          alt="Suscripción floral" loading="lazy">
+        <div class="card-body">
+          <span class="card-tag tag-durazno">Mensual</span>
+          <h3>Suscripción Floral</h3>
+          <p>Recibe un ramo fresco en casa cada semana. ¡Nuevo diseño sorpresa con cada entrega!</p>
+          <span class="card-price">$55.00/mes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RAMOS ===== -->
+  <section id="ramos">
+    <div class="section-header">
+      <span class="section-eyebrow">Catálogo</span>
+      <h2>Nuestros Ramos</h2>
+      <p>Cada ramo es una obra de arte hecha a mano, diseñada con las flores más frescas.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="catalogo-grid">
+      <div class="producto-card">
+        <span class="badge-nuevo">Nuevo</span>
+        <img class="producto-img"
+          src="images/ramo-amarillo.jpg"
+          alt="Ramo de girasoles" loading="lazy">
+        <div class="producto-info">
+          <h3>Ramo Alegría Amarilla</h3>
+          <p>Girasoles frescos con follaje tropical y lazo crema.</p>
+          <div class="producto-footer">
+            <span class="precio">$22.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img class="producto-img"
+          src="images/ramo-clasico.jpg"
+          alt="Ramo romántico" loading="lazy">
+        <div class="producto-info">
+          <h3>Ramo Romance Clásico</h3>
+          <p>24 rosas rojas con bebé y eucalipto plateado.</p>
+          <div class="producto-footer">
+            <span class="precio">$45.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img class="producto-img"
+          src="images/ramo-silvestre.jpg"
+          alt="Ramo silvestre" loading="lazy">
+        <div class="producto-info">
+          <h3>Ramo Jardín Silvestre</h3>
+          <p>Flores silvestres mixtas en tonos morados y blancos.</p>
+          <div class="producto-footer">
+            <span class="precio">$30.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <span class="badge-nuevo">Popular</span>
+        <img class="producto-img"
+          src="images/ramo-pastel.jpg"
+          alt="Ramo pastel" loading="lazy">
+        <div class="producto-info">
+          <h3>Ramo Pastel Soñado</h3>
+          <p>Peonías, ranúnculos y lirios en tonos pastel.</p>
+          <div class="producto-footer">
+            <span class="precio">$38.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CENTROS DE MESA ===== -->
+  <section id="centros">
+    <div class="section-header">
+      <span class="section-eyebrow">Catálogo</span>
+      <h2>Centros de Mesa</h2>
+      <p>Transforma cualquier espacio en un lugar mágico con nuestros centros florales.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="catalogo-grid">
+      <div class="producto-card">
+        <img class="producto-img"
+          src="images/centro-blanco.jpg"
+          alt="Centro de mesa elegante" loading="lazy">
+        <div class="producto-info">
+          <h3>Centro Elegancia Blanca</h3>
+          <p>Orquídeas blancas con follaje verde en base espejo.</p>
+          <div class="producto-footer">
+            <span class="precio">$55.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <span class="badge-nuevo">Nuevo</span>
+        <img class="producto-img"
+          src="images/centro-nupcial.jpg"
+          alt="Centro de boda" loading="lazy">
+        <div class="producto-info">
+          <h3>Centro Nupcial Premium</h3>
+          <p>Rosas inglesas, peonías y velas en pedestal alto.</p>
+          <div class="producto-footer">
+            <span class="precio">$85.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img class="producto-img"
+          src="images/centro-bohemio.jpg"
+          alt="Centro bohemio" loading="lazy">
+        <div class="producto-info">
+          <h3>Centro Bohemio Natural</h3>
+          <p>Flores secas, pampas y eucalipto en maceta rústica.</p>
+          <div class="producto-footer">
+            <span class="precio">$40.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img class="producto-img"
+          src="images/centro-tropical.jpg"
+          alt="Centro tropical" loading="lazy">
+        <div class="producto-info">
+          <h3>Centro Tropical Exótico</h3>
+          <p>Aves del paraíso, heliconias y follaje tropical vibrante.</p>
+          <div class="producto-footer">
+            <span class="precio">$62.00</span>
+            <button class="btn-pedido" onclick="window.location.href='#whatsapp'">Pedir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UBÍCANOS ===== -->
+  <section id="ubicanos">
+    <div class="section-header">
+      <span class="section-eyebrow">Contacto</span>
+      <h2>Ubícanos</h2>
+      <p>Visítanos en nuestra tienda o escríbenos. ¡Estamos aquí para ti!</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="contacto-grid">
+      <div class="contacto-info">
+        <h3>¿Dónde encontrarnos?</h3>
+
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Dirección</strong>
+            <p>Calle 21 de Agosto, Barrio Bella Argelia<br>Quito, Ecuador</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">🕐</span>
+          <div>
+            <strong>Horario</strong>
+            <p>Lunes a Sábado: 8:00 am – 7:00 pm<br>Domingos: 9:00 am – 2:00 pm</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <strong>Teléfono</strong>
+            <p>+593 99 555 4655</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📧</span>
+          <div>
+            <strong>Correo</strong>
+            <p>cemi05145@gmail.com</p>
+          </div>
+        </div>
+
+       <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3990.5!2d-78.5293644!3d-0.2837234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d5992f6e51b747%3A0x10a66345cc3908d!2sCDI%20Lucha%20de%20los%20Pobres!5e0!3m2!1ses!2sec!4v1700000000000!5m2!1ses!2sec"
+  width="100%"
+  height="280"
+  style="border:0; border-radius:14px;"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+      <div class="contacto-form">
+        <h3>Escríbenos</h3>
+        <form>
+          <div class="form-group">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" placeholder="María García" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="maria@correo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="tipo">Tipo de arreglo</label>
+            <select id="tipo">
+              <option value="">Selecciona una opción…</option>
+              <option>Ramo de flores</option>
+              <option>Centro de mesa</option>
+              <option>Arreglo para evento</option>
+              <option>Suscripción floral</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="Cuéntanos qué necesitas…" required></textarea>
+          </div>
+          <button type="submit" class="btn-enviar">Enviar mensaje 🌸</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHATSAPP ===== -->
+  <section id="whatsapp">
+    <span class="section-eyebrow">Atención inmediata</span>
+    <h2>¿Pedido urgente o<br>consulta rápida?</h2>
+    <p>Escríbenos por WhatsApp y te respondemos al instante.<br>¡Hacemos pedidos personalizados con mucho amor!</p>
+    <a href="https://wa.me/593995554655?text=Hola%2C%20me%20interesan%20sus%20arreglos%20florales%20🌸"
+       target="_blank" rel="noopener" class="btn-whatsapp">
+      <span class="whatsapp-icon">💬</span>
+      Chatear por WhatsApp
+    </a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🌸 Jardín Floral</h3>
+        <p>Creamos arreglos florales únicos que llevan emociones de corazón a corazón. Cada flor es elegida con amor para hacer tus momentos especiales, inolvidables.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Menú</h4>
+        <ul>
+          <li><a href="#novedades">Novedades</a></li>
+          <li><a href="#promociones">Promociones</a></li>
+          <li><a href="#ramos">Ramos</a></li>
+          <li><a href="#centros">Centros de Mesa</a></li>
+          <li><a href="#ubicanos">Ubícanos</a></li>
+          <li><a href="#whatsapp">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">📍 Quito, Ecuador</a></li>
+          <li><a href="tel:+593995554655">📞 +593 99 555 4655</a></li>
+          <li><a href="mailto:cemi05145@gmail.com">📧 cemi05145@gmail.com</a></li>
+         <li><a href="https://www.instagram.com/dayhun_cry?igsh=aHBwaXg3aXhtYTJ5" target="_blank" rel="noopener">📸 Instagram</a></li>
+         <li><a href="https://www.facebook.com/share/18sjfviSXc/" target="_blank" rel="noopener">👤 Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Jardín Floral · Todos los derechos reservados · Hecho con 💜 en Quito</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" aria-label="Volver arriba">↑</button>
+
+  <script>
+// ===== JARDÍN FLORAL — JavaScript =====
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ---- HERO SLIDESHOW ----
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dots span');
+  let current  = 0;
+  let timer;
+
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function nextSlide() { goToSlide(current + 1); }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(nextSlide, 5000);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => { goToSlide(i); startAuto(); });
+  });
+
+  startAuto();
+
+  // ---- NAVBAR MOBILE ----
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks  = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Mobile dropdowns
+  document.querySelectorAll('.nav-links > li > a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        const li = link.parentElement;
+        if (li.querySelector('.dropdown')) {
+          e.preventDefault();
+          li.classList.toggle('open');
+        }
+      }
+    });
+  });
+
+  // Close menu on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar')) {
+      navLinks.classList.remove('open');
+    }
+  });
+
+  // ---- ACTIVE NAV LINK on scroll ----
+  const sections = document.querySelectorAll('section[id]');
+  const allNavLinks = document.querySelectorAll('.nav-links > li > a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        allNavLinks.forEach(a => a.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ---- SCROLL TO TOP ----
+  const scrollBtn = document.querySelector('.scroll-top');
+
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ---- FORMULARIO ----
+  const form = document.querySelector('.contacto-form form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.btn-enviar');
+      btn.textContent = '✅ ¡Mensaje enviado!';
+      btn.style.background = '#25D366';
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensaje';
+        btn.style.background = '';
+        form.reset();
+      }, 3000);
+    });
+  }
+
+  // ---- SMOOTH SCROLL para todos los anchors ----
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navLinks.classList.remove('open');
+      }
+    });
+  });
+
+  // ---- ANIMACIÓN DE ENTRADA (fade-in on scroll) ----
+  const fadeEls = document.querySelectorAll('.card, .producto-card, .info-item, .promo-banner');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    fadeObserver.observe(el);
+  });
+
+});
+  </script>
+</body>
+</html>
